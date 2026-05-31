@@ -1,0 +1,2424 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_27cd1b66389f86f392b39775704a8d47 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdn.jsdelivr.net/gh/python-visualization/folium@main/folium/templates/leaflet_heat.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/leaflet.markercluster.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.Default.css"/>
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_27cd1b66389f86f392b39775704a8d47" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_27cd1b66389f86f392b39775704a8d47 = L.map(
+                "map_27cd1b66389f86f392b39775704a8d47",
+                {
+                    center: [53.904, 27.5616],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 12,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_23ed2bf643d299cad3710443e94795c9 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_23ed2bf643d299cad3710443e94795c9.addTo(map_27cd1b66389f86f392b39775704a8d47);
+        
+    
+            var heat_map_b2f7c14523f4ba03291f011d467c068c = L.heatLayer(
+                [[53.926345885399, 27.518212789688, 0.0012752809263419994], [53.927832074704, 27.433165060188, 0.999792004647461], [53.908080068822, 27.484298965637, 0.999792004647461], [53.933698, 27.652534, 0.999792004647461], [53.964443, 27.624021, 0.0], [53.88496, 27.451042, 0.999792004647461], [53.861235, 27.638305, 0.999792004647461], [53.867023, 27.548563, 0.0012752809263419994], [53.876573, 27.625863, 0.999792004647461], [53.866933, 27.693389, 0.999792004647461], [53.936303, 27.67323, 1.7292069457646105e-06], [53.926449, 27.518349, 0.012717656797289981], [53.964257201888, 27.624696331462, 1.7292069457646105e-06], [53.936242242177, 27.67325231314, 1.7292069457646105e-06], [53.915008, 27.560412, 0.005460138855312924], [53.955501, 27.611337, 0.0015160088970715033], [53.891473, 27.553198, 0.016697550010466407], [53.964287, 27.623771, 0.0015160088970715033], [53.90595, 27.43655, 0.0015160088970715033], [53.870304, 27.547108, 0.0015160088970715033], [53.867179, 27.548504, 0.0015160088970715033], [53.867199, 27.548554, 0.0015160088970715033], [53.890128, 27.554689, 1.7292069457646105e-06], [53.884662, 27.56573, 0.0012752809263419994], [53.84894, 27.699067, 0.0012752809263419994], [53.835584, 27.606082, 0.0012752809263419994], [53.925193, 27.50835, 0.012717656797289981], [53.905529, 27.561406, 0.08698738692758932], [53.908576, 27.469576, 0.012717656797289981], [53.874918, 27.498212, 0.0015160088970715033], [53.874532, 27.498716, 0.0015160088970715033], [53.874579767577, 27.630109229497, 0.0015160088970715033], [53.859478223834, 27.674203890213, 0.0015160088970715033], [53.89020145635, 27.554396457999, 0.0015160088970715033], [53.926266, 27.517472, 0.0015160088970715033], [53.964443, 27.624021, 0.0015160088970715033], [53.908039, 27.527327, 0.0015160088970715033], [53.917538, 27.429321, 0.0015160088970715033], [53.835584, 27.606082, 0.0015160088970715033], [53.84894, 27.699067, 0.0015160088970715033], [53.876573, 27.625863, 0.0015160088970715033], [53.867023, 27.548563, 0.0015160088970715033], [53.9165649943, 27.5572592454, 0.005460138855312924], [53.8982465234, 27.549922746, 0.005460138855312924], [53.9430013296, 27.687411411, 0.005460138855312924], [53.9318911887, 27.637019584, 0.005460138855312924], [53.884753825866, 27.565779364918, 0.005460138855312924], [53.9082470096, 27.5441675595, 0.005460138855312924], [53.9267705851, 27.5178023314, 0.005460138855312924], [53.926345885399, 27.518212789688, 0.0012752809263419994], [53.927832074704, 27.433165060188, 0.999792004647461], [53.908080068822, 27.484298965637, 0.999792004647461], [53.933698, 27.652534, 0.999792004647461], [53.964443, 27.624021, 0.0], [53.88496, 27.451042, 0.999792004647461], [53.861235, 27.638305, 0.999792004647461], [53.867023, 27.548563, 0.0012752809263419994], [53.876573, 27.625863, 0.999792004647461], [53.866933, 27.693389, 0.999792004647461], [53.936303, 27.67323, 1.7292069457646105e-06], [53.926449, 27.518349, 0.012717656797289981], [53.964257201888, 27.624696331462, 1.7292069457646105e-06], [53.936242242177, 27.67325231314, 1.7292069457646105e-06], [53.915008, 27.560412, 0.005460138855312924], [53.955501, 27.611337, 0.0015160088970715033], [53.891473, 27.553198, 0.016697550010466407], [53.964287, 27.623771, 0.0015160088970715033], [53.90595, 27.43655, 0.0015160088970715033], [53.870304, 27.547108, 0.0015160088970715033], [53.867179, 27.548504, 0.0015160088970715033], [53.867199, 27.548554, 0.0015160088970715033], [53.890128, 27.554689, 1.7292069457646105e-06], [53.884662, 27.56573, 0.0012752809263419994], [53.84894, 27.699067, 0.0012752809263419994], [53.835584, 27.606082, 0.0012752809263419994], [53.925193, 27.50835, 0.012717656797289981], [53.905529, 27.561406, 0.08698738692758932], [53.908576, 27.469576, 0.012717656797289981], [53.874918, 27.498212, 0.0015160088970715033], [53.874532, 27.498716, 0.0015160088970715033], [53.874579767577, 27.630109229497, 0.0015160088970715033], [53.859478223834, 27.674203890213, 0.0015160088970715033], [53.89020145635, 27.554396457999, 0.0015160088970715033], [53.926266, 27.517472, 0.0015160088970715033], [53.964443, 27.624021, 0.0015160088970715033], [53.908039, 27.527327, 0.0015160088970715033], [53.917538, 27.429321, 0.0015160088970715033], [53.835584, 27.606082, 0.0015160088970715033], [53.84894, 27.699067, 0.0015160088970715033], [53.876573, 27.625863, 0.0015160088970715033], [53.867023, 27.548563, 0.0015160088970715033], [53.9165649943, 27.5572592454, 0.005460138855312924], [53.8982465234, 27.549922746, 0.005460138855312924], [53.9430013296, 27.687411411, 0.005460138855312924], [53.9318911887, 27.637019584, 0.005460138855312924], [53.884753825866, 27.565779364918, 0.005460138855312924], [53.9082470096, 27.5441675595, 0.005460138855312924], [53.9267705851, 27.5178023314, 0.005460138855312924]],
+                {
+  "minOpacity": 0.25,
+  "maxZoom": 17,
+  "radius": 15,
+  "blur": 12,
+}
+            );
+        
+    
+            heat_map_b2f7c14523f4ba03291f011d467c068c.addTo(map_27cd1b66389f86f392b39775704a8d47);
+        
+    
+            var marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028 = L.markerClusterGroup(
+                {
+  "disableClusteringAtZoom": 15,
+  "spiderfyOnMaxZoom": true,
+  "zoomToBoundsOnClick": true,
+  "showCoverageOnHover": false,
+}
+            );
+        
+    
+            var circle_marker_54cb394ada9fd9e9476103823054fa3c = L.circleMarker(
+                [53.926345885399, 27.518212789688],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_959be64774f21a9951713c4ea226674c = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_8714be7a7041251c0a40d5addba1a465 = $(`<div id="html_8714be7a7041251c0a40d5addba1a465" style="width: 100.0%; height: 100.0%;">         <b>БНБ-Банк</b><br>         <b>Минск, пр-т Победителей, 65 (ТЦ «Замок»)</b><br>             Курс покупки: 2.8905<br>             Курс продажи: 2.908<br>         </div>`)[0];
+                popup_959be64774f21a9951713c4ea226674c.setContent(html_8714be7a7041251c0a40d5addba1a465);
+            
+        
+
+        circle_marker_54cb394ada9fd9e9476103823054fa3c.bindPopup(popup_959be64774f21a9951713c4ea226674c)
+        ;
+
+        
+    
+    
+            var circle_marker_658cc46bc3684590842ade9c6152306b = L.circleMarker(
+                [53.927832074704, 27.433165060188],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_7088de91e9a8744b50ff40c196b9a57f = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_00e0c8eaa8e477dbcdc6e90da224de44 = $(`<div id="html_00e0c8eaa8e477dbcdc6e90da224de44" style="width: 100.0%; height: 100.0%;">         <b>БНБ-Банк</b><br>         <b>Минск, ул. Налибокская, 36 (ТЦ «Квадро»)</b><br>             Курс покупки: 2.8<br>             Курс продажи: 2.908<br>         </div>`)[0];
+                popup_7088de91e9a8744b50ff40c196b9a57f.setContent(html_00e0c8eaa8e477dbcdc6e90da224de44);
+            
+        
+
+        circle_marker_658cc46bc3684590842ade9c6152306b.bindPopup(popup_7088de91e9a8744b50ff40c196b9a57f)
+        ;
+
+        
+    
+    
+            var circle_marker_a9895f2f41a3eda8c5b7d3b261682786 = L.circleMarker(
+                [53.908080068822, 27.484298965637],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_02d57d4f4380ea51e43b55fc1aedc634 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_0d189debe54f04fd551f92a690d68fdc = $(`<div id="html_0d189debe54f04fd551f92a690d68fdc" style="width: 100.0%; height: 100.0%;">         <b>БНБ-Банк</b><br>         <b>Минск, ул. Притыцкого, 29 (ТЦ «Тивали»)</b><br>             Курс покупки: 2.8<br>             Курс продажи: 2.908<br>         </div>`)[0];
+                popup_02d57d4f4380ea51e43b55fc1aedc634.setContent(html_0d189debe54f04fd551f92a690d68fdc);
+            
+        
+
+        circle_marker_a9895f2f41a3eda8c5b7d3b261682786.bindPopup(popup_02d57d4f4380ea51e43b55fc1aedc634)
+        ;
+
+        
+    
+    
+            var circle_marker_419faff686521e5ee8fbee670a61e4bb = L.circleMarker(
+                [53.933698, 27.652534],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_539f2677fd9df2654b3ce8ca5ff396ad = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_a424fcc09c7617455aaa01177220e1b5 = $(`<div id="html_a424fcc09c7617455aaa01177220e1b5" style="width: 100.0%; height: 100.0%;">         <b>БНБ-Банк</b><br>         <b>Минск, ул. Мстиславца, 11 (ТЦ «Dana Mall»)</b><br>             Курс покупки: 2.8<br>             Курс продажи: 2.908<br>         </div>`)[0];
+                popup_539f2677fd9df2654b3ce8ca5ff396ad.setContent(html_a424fcc09c7617455aaa01177220e1b5);
+            
+        
+
+        circle_marker_419faff686521e5ee8fbee670a61e4bb.bindPopup(popup_539f2677fd9df2654b3ce8ca5ff396ad)
+        ;
+
+        
+    
+    
+            var circle_marker_f6e589e4f13753bfb52ee46bc0b0ebdb = L.circleMarker(
+                [53.964443, 27.624021],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_ef766bce1ddfb1599ae64cc670db0573 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_904b148c753252fbd429a0f5f3103220 = $(`<div id="html_904b148c753252fbd429a0f5f3103220" style="width: 100.0%; height: 100.0%;">         <b>БНБ-Банк</b><br>         <b>Минский район, Боровлянский с/с, 74/1 (ТЦ «Экспобел»)</b><br>             Курс покупки: 2.8975<br>             Курс продажи: 2.908<br>         </div>`)[0];
+                popup_ef766bce1ddfb1599ae64cc670db0573.setContent(html_904b148c753252fbd429a0f5f3103220);
+            
+        
+
+        circle_marker_f6e589e4f13753bfb52ee46bc0b0ebdb.bindPopup(popup_ef766bce1ddfb1599ae64cc670db0573)
+        ;
+
+        
+    
+    
+            var circle_marker_33855d36bf7b88dfd9d0a9670e380560 = L.circleMarker(
+                [53.88496, 27.451042],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_9b1dff60c95ddd77bca9aac869688055 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_5749c7fda8ccb41e43d8c9e28a7afa91 = $(`<div id="html_5749c7fda8ccb41e43d8c9e28a7afa91" style="width: 100.0%; height: 100.0%;">         <b>БНБ-Банк</b><br>         <b>г. Минск, ул. Шаранговича, 21 (ТЦ «Гудвил»)</b><br>             Курс покупки: 2.8<br>             Курс продажи: 2.908<br>         </div>`)[0];
+                popup_9b1dff60c95ddd77bca9aac869688055.setContent(html_5749c7fda8ccb41e43d8c9e28a7afa91);
+            
+        
+
+        circle_marker_33855d36bf7b88dfd9d0a9670e380560.bindPopup(popup_9b1dff60c95ddd77bca9aac869688055)
+        ;
+
+        
+    
+    
+            var circle_marker_b62fcb006634171a532ab2106ee35639 = L.circleMarker(
+                [53.861235, 27.638305],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_13953615ab6c8248686db133173dbd37 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_071ec6436a5126d296488823654740fb = $(`<div id="html_071ec6436a5126d296488823654740fb" style="width: 100.0%; height: 100.0%;">         <b>БНБ-Банк</b><br>         <b>Минск, ул. Рудобельская,3 (ТЦ «Greentime»)</b><br>             Курс покупки: 2.8<br>             Курс продажи: 2.908<br>         </div>`)[0];
+                popup_13953615ab6c8248686db133173dbd37.setContent(html_071ec6436a5126d296488823654740fb);
+            
+        
+
+        circle_marker_b62fcb006634171a532ab2106ee35639.bindPopup(popup_13953615ab6c8248686db133173dbd37)
+        ;
+
+        
+    
+    
+            var circle_marker_7c08668206d903e15b5428818c78d89c = L.circleMarker(
+                [53.867023, 27.548563],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_8d007380634b5c6c690634ec8106ada5 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_ebe152e8ddf3634474c6e00916ac94ce = $(`<div id="html_ebe152e8ddf3634474c6e00916ac94ce" style="width: 100.0%; height: 100.0%;">         <b>БНБ-Банк</b><br>         <b>Минск, ул. Братская, 18 (ТОЦ «Aвиа Молл»), нулевой этаж</b><br>             Курс покупки: 2.8905<br>             Курс продажи: 2.908<br>         </div>`)[0];
+                popup_8d007380634b5c6c690634ec8106ada5.setContent(html_ebe152e8ddf3634474c6e00916ac94ce);
+            
+        
+
+        circle_marker_7c08668206d903e15b5428818c78d89c.bindPopup(popup_8d007380634b5c6c690634ec8106ada5)
+        ;
+
+        
+    
+    
+            var circle_marker_df4bc34ce5980e9599487ae69b89ca20 = L.circleMarker(
+                [53.876573, 27.625863],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_5dc1fd89a1a3358c99982387829ee7b5 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_06d834891cdab9ce6f28926e1b5541e5 = $(`<div id="html_06d834891cdab9ce6f28926e1b5541e5" style="width: 100.0%; height: 100.0%;">         <b>БНБ-Банк</b><br>         <b>Минск, пр-т. Партизанский, 79 (ТЦ «Prizma»)</b><br>             Курс покупки: 2.8<br>             Курс продажи: 2.908<br>         </div>`)[0];
+                popup_5dc1fd89a1a3358c99982387829ee7b5.setContent(html_06d834891cdab9ce6f28926e1b5541e5);
+            
+        
+
+        circle_marker_df4bc34ce5980e9599487ae69b89ca20.bindPopup(popup_5dc1fd89a1a3358c99982387829ee7b5)
+        ;
+
+        
+    
+    
+            var circle_marker_1da4c4352c6e266f846b4a8bc6cc0fc9 = L.circleMarker(
+                [53.866933, 27.693389],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_b7dda267c733af2a70dac893bcb6f72a = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_9d41c4820a842c5693d0b432f19b5d41 = $(`<div id="html_9d41c4820a842c5693d0b432f19b5d41" style="width: 100.0%; height: 100.0%;">         <b>БНБ-Банк</b><br>         <b>Минская область, Минский район, Новодворский с/с, район д. Большое Стиклево, 126 (ТЦ «Яркий»)</b><br>             Курс покупки: 2.8<br>             Курс продажи: 2.908<br>         </div>`)[0];
+                popup_b7dda267c733af2a70dac893bcb6f72a.setContent(html_9d41c4820a842c5693d0b432f19b5d41);
+            
+        
+
+        circle_marker_1da4c4352c6e266f846b4a8bc6cc0fc9.bindPopup(popup_b7dda267c733af2a70dac893bcb6f72a)
+        ;
+
+        
+    
+    
+            var circle_marker_70b81bcb3846b7f9da793a3bc8101b4a = L.circleMarker(
+                [53.936303, 27.67323],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_2a15201e2cc6d6f6032b50c1c48eb93a = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_517763fa6b7cc566515aad87508abedc = $(`<div id="html_517763fa6b7cc566515aad87508abedc" style="width: 100.0%; height: 100.0%;">         <b>БСБ Банк</b><br>         <b>г.Минск, Независимости пр., 154</b><br>             Курс покупки: 2.897<br>             Курс продажи: 2.908<br>         </div>`)[0];
+                popup_2a15201e2cc6d6f6032b50c1c48eb93a.setContent(html_517763fa6b7cc566515aad87508abedc);
+            
+        
+
+        circle_marker_70b81bcb3846b7f9da793a3bc8101b4a.bindPopup(popup_2a15201e2cc6d6f6032b50c1c48eb93a)
+        ;
+
+        
+    
+    
+            var circle_marker_0034e66f499daa987a020606e599ad26 = L.circleMarker(
+                [53.926449, 27.518349],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_425d6e32bb1d498b4b2e89ae5b1988ba = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_db8a1430d02ac0d1241fde7f5f0714a5 = $(`<div id="html_db8a1430d02ac0d1241fde7f5f0714a5" style="width: 100.0%; height: 100.0%;">         <b>БСБ Банк</b><br>         <b>г.Минск, Победителей пр., 65</b><br>             Курс покупки: 2.88<br>             Курс продажи: 2.908<br>         </div>`)[0];
+                popup_425d6e32bb1d498b4b2e89ae5b1988ba.setContent(html_db8a1430d02ac0d1241fde7f5f0714a5);
+            
+        
+
+        circle_marker_0034e66f499daa987a020606e599ad26.bindPopup(popup_425d6e32bb1d498b4b2e89ae5b1988ba)
+        ;
+
+        
+    
+    
+            var circle_marker_84e06cbb331970bd265779955bb78e15 = L.circleMarker(
+                [53.964257201888, 27.624696331462],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_ce8c047e85ffdbf7b5a9280531ca1c3e = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_6a947af5f206b3e1225c7cf436bb957d = $(`<div id="html_6a947af5f206b3e1225c7cf436bb957d" style="width: 100.0%; height: 100.0%;">         <b>СтатусБанк</b><br>         <b>Минск и Минский р-н, Минская обл., Минский район, Боровлянский с/с, 74A, район д.Боровая,ТРЦ "Expobel" (1 этаж)</b><br>             Курс покупки: 2.897<br>             Курс продажи: 2.908<br>         </div>`)[0];
+                popup_ce8c047e85ffdbf7b5a9280531ca1c3e.setContent(html_6a947af5f206b3e1225c7cf436bb957d);
+            
+        
+
+        circle_marker_84e06cbb331970bd265779955bb78e15.bindPopup(popup_ce8c047e85ffdbf7b5a9280531ca1c3e)
+        ;
+
+        
+    
+    
+            var circle_marker_7541d0dcda042235385abada2a4a6493 = L.circleMarker(
+                [53.936242242177, 27.67325231314],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_2d77aded8c1b53eb9a57462dde0c4adf = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_0ba5f278964ae6b1293908632e78cea8 = $(`<div id="html_0ba5f278964ae6b1293908632e78cea8" style="width: 100.0%; height: 100.0%;">         <b>СтатусБанк</b><br>         <b>Минск и Минский р-н, г. Минск, пр. Независимости, 154,ТЦ "Корона"</b><br>             Курс покупки: 2.897<br>             Курс продажи: 2.908<br>         </div>`)[0];
+                popup_2d77aded8c1b53eb9a57462dde0c4adf.setContent(html_0ba5f278964ae6b1293908632e78cea8);
+            
+        
+
+        circle_marker_7541d0dcda042235385abada2a4a6493.bindPopup(popup_2d77aded8c1b53eb9a57462dde0c4adf)
+        ;
+
+        
+    
+    
+            var circle_marker_f5f7aa300f74f11f91801d691deda0ed = L.circleMarker(
+                [53.915008, 27.560412],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_cd9f5e829415bc50883cfd0ae39e8165 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_376a809943d2c667aa06addcfb80cdff = $(`<div id="html_376a809943d2c667aa06addcfb80cdff" style="width: 100.0%; height: 100.0%;">         <b>Паритетбанк</b><br>         <b>г. Минск, улица Киселева 61А</b><br>             Курс покупки: 2.885<br>             Курс продажи: 2.908<br>         </div>`)[0];
+                popup_cd9f5e829415bc50883cfd0ae39e8165.setContent(html_376a809943d2c667aa06addcfb80cdff);
+            
+        
+
+        circle_marker_f5f7aa300f74f11f91801d691deda0ed.bindPopup(popup_cd9f5e829415bc50883cfd0ae39e8165)
+        ;
+
+        
+    
+    
+            var circle_marker_10f7f262149f85d18d2bf64e9de78498 = L.circleMarker(
+                [53.955501, 27.611337],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_5a2d88762ee1292a7596b3e44a352a24 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_2bd0599ef4b3dfd1a0dc5adbad0d79cb = $(`<div id="html_2bd0599ef4b3dfd1a0dc5adbad0d79cb" style="width: 100.0%; height: 100.0%;">         <b>Паритетбанк</b><br>         <b>г. Минск, улица Гамарника 9к4</b><br>             Курс покупки: 2.89<br>             Курс продажи: 2.908<br>         </div>`)[0];
+                popup_5a2d88762ee1292a7596b3e44a352a24.setContent(html_2bd0599ef4b3dfd1a0dc5adbad0d79cb);
+            
+        
+
+        circle_marker_10f7f262149f85d18d2bf64e9de78498.bindPopup(popup_5a2d88762ee1292a7596b3e44a352a24)
+        ;
+
+        
+    
+    
+            var circle_marker_0a90c5ffb2f459620bee3c5c163ebdba = L.circleMarker(
+                [53.891473, 27.553198],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_d803a55f0f214adc07446bb3b9f1c7da = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_611e5f62577a55ea426e96a410a5d9b9 = $(`<div id="html_611e5f62577a55ea426e96a410a5d9b9" style="width: 100.0%; height: 100.0%;">         <b>Паритетбанк</b><br>         <b>г. Минск, улица Бобруйская 15</b><br>             Курс покупки: 2.878<br>             Курс продажи: 2.908<br>         </div>`)[0];
+                popup_d803a55f0f214adc07446bb3b9f1c7da.setContent(html_611e5f62577a55ea426e96a410a5d9b9);
+            
+        
+
+        circle_marker_0a90c5ffb2f459620bee3c5c163ebdba.bindPopup(popup_d803a55f0f214adc07446bb3b9f1c7da)
+        ;
+
+        
+    
+    
+            var circle_marker_4e64cdd64b6ee6d000f696f097c9f9b4 = L.circleMarker(
+                [53.964287, 27.623771],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_117bb246e736fe58fb7eb1045afa4035 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_07203c464d0b49f3c79ca8b047bb3cf8 = $(`<div id="html_07203c464d0b49f3c79ca8b047bb3cf8" style="width: 100.0%; height: 100.0%;">         <b>Паритетбанк</b><br>         <b>г. Минск, Боровлянский сельсовет 74</b><br>             Курс покупки: 2.89<br>             Курс продажи: 2.908<br>         </div>`)[0];
+                popup_117bb246e736fe58fb7eb1045afa4035.setContent(html_07203c464d0b49f3c79ca8b047bb3cf8);
+            
+        
+
+        circle_marker_4e64cdd64b6ee6d000f696f097c9f9b4.bindPopup(popup_117bb246e736fe58fb7eb1045afa4035)
+        ;
+
+        
+    
+    
+            var circle_marker_d9206c6059e0ccfe3c1ebfe0620f8dd8 = L.circleMarker(
+                [53.90595, 27.43655],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_29bc4240f750d964688727bbe896e0ba = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_fed18b77d3cfaae7c49445ad6f547ac4 = $(`<div id="html_fed18b77d3cfaae7c49445ad6f547ac4" style="width: 100.0%; height: 100.0%;">         <b>Паритетбанк</b><br>         <b>г. Минск, улица Притыцкого 97 - 463</b><br>             Курс покупки: 2.89<br>             Курс продажи: 2.908<br>         </div>`)[0];
+                popup_29bc4240f750d964688727bbe896e0ba.setContent(html_fed18b77d3cfaae7c49445ad6f547ac4);
+            
+        
+
+        circle_marker_d9206c6059e0ccfe3c1ebfe0620f8dd8.bindPopup(popup_29bc4240f750d964688727bbe896e0ba)
+        ;
+
+        
+    
+    
+            var circle_marker_c41749836df6bda9f558abd52fe844e2 = L.circleMarker(
+                [53.870304, 27.547108],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_ab6d9bf80cb4abc84317a08a949fabe7 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_436a907332df2e1555f8a19bdf826061 = $(`<div id="html_436a907332df2e1555f8a19bdf826061" style="width: 100.0%; height: 100.0%;">         <b>Паритетбанк</b><br>         <b>г. Минск, проспект Мира 4</b><br>             Курс покупки: 2.89<br>             Курс продажи: 2.908<br>         </div>`)[0];
+                popup_ab6d9bf80cb4abc84317a08a949fabe7.setContent(html_436a907332df2e1555f8a19bdf826061);
+            
+        
+
+        circle_marker_c41749836df6bda9f558abd52fe844e2.bindPopup(popup_ab6d9bf80cb4abc84317a08a949fabe7)
+        ;
+
+        
+    
+    
+            var circle_marker_bead9084cfc154ac513cf451735b36c1 = L.circleMarker(
+                [53.867179, 27.548504],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_6b193dd1f70031d4062b2c0066762bab = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_550956f8a8aad9a7c189d0a49664a5c0 = $(`<div id="html_550956f8a8aad9a7c189d0a49664a5c0" style="width: 100.0%; height: 100.0%;">         <b>Паритетбанк</b><br>         <b>г. Минск, улица Братская 18</b><br>             Курс покупки: 2.89<br>             Курс продажи: 2.908<br>         </div>`)[0];
+                popup_6b193dd1f70031d4062b2c0066762bab.setContent(html_550956f8a8aad9a7c189d0a49664a5c0);
+            
+        
+
+        circle_marker_bead9084cfc154ac513cf451735b36c1.bindPopup(popup_6b193dd1f70031d4062b2c0066762bab)
+        ;
+
+        
+    
+    
+            var circle_marker_93177b3c0d82a0a5deedfbc4f556ff0d = L.circleMarker(
+                [53.867199, 27.548554],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_1da0985cce2e4d2f593560dcc4c4f8be = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_fb067a547fee14c8a9679b735c19f8c8 = $(`<div id="html_fb067a547fee14c8a9679b735c19f8c8" style="width: 100.0%; height: 100.0%;">         <b>Паритетбанк</b><br>         <b>г. Минск, улица Братская 18</b><br>             Курс покупки: 2.89<br>             Курс продажи: 2.908<br>         </div>`)[0];
+                popup_1da0985cce2e4d2f593560dcc4c4f8be.setContent(html_fb067a547fee14c8a9679b735c19f8c8);
+            
+        
+
+        circle_marker_93177b3c0d82a0a5deedfbc4f556ff0d.bindPopup(popup_1da0985cce2e4d2f593560dcc4c4f8be)
+        ;
+
+        
+    
+    
+            var circle_marker_d967c405622c7265719e38f8be3ab1da = L.circleMarker(
+                [53.890128, 27.554689],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_a66fd0efeb6f3d51d7bac0e12529e3f2 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_5faf916b786d5e19a9a7fe754d214afe = $(`<div id="html_5faf916b786d5e19a9a7fe754d214afe" style="width: 100.0%; height: 100.0%;">         <b>Банк РРБ</b><br>         <b>г. Минск, ул. Бобруйская, 6 (ТРЦ Galileo)</b><br>             Курс покупки: 2.897<br>             Курс продажи: 2.908<br>         </div>`)[0];
+                popup_a66fd0efeb6f3d51d7bac0e12529e3f2.setContent(html_5faf916b786d5e19a9a7fe754d214afe);
+            
+        
+
+        circle_marker_d967c405622c7265719e38f8be3ab1da.bindPopup(popup_a66fd0efeb6f3d51d7bac0e12529e3f2)
+        ;
+
+        
+    
+    
+            var circle_marker_9484e5880eb145f15717319dd5876e74 = L.circleMarker(
+                [53.884662, 27.56573],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_4c0f9fc439d7db66f21db400528a76db = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_0b01ba4baf71b63b870033d513ac9d1e = $(`<div id="html_0b01ba4baf71b63b870033d513ac9d1e" style="width: 100.0%; height: 100.0%;">         <b>БНБ-Банк</b><br>         <b>г. Минск, ул. Маяковского, 6 (ТЦ «Червенский»)</b><br>             Курс покупки: 2.8905<br>             Курс продажи: 2.9095<br>         </div>`)[0];
+                popup_4c0f9fc439d7db66f21db400528a76db.setContent(html_0b01ba4baf71b63b870033d513ac9d1e);
+            
+        
+
+        circle_marker_9484e5880eb145f15717319dd5876e74.bindPopup(popup_4c0f9fc439d7db66f21db400528a76db)
+        ;
+
+        
+    
+    
+            var circle_marker_aa2042298ab648835d0719c97383e9a4 = L.circleMarker(
+                [53.84894, 27.699067],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_ce0caf3b5345e4727a04e734d0876e98 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_82c37da09d1e010f8dc9b91f0780beb3 = $(`<div id="html_82c37da09d1e010f8dc9b91f0780beb3" style="width: 100.0%; height: 100.0%;">         <b>БНБ-Банк</b><br>         <b>Минск, пр-т. Партизанский, 182 (ТЦ «Green-Шабаны»)</b><br>             Курс покупки: 2.8905<br>             Курс продажи: 2.9095<br>         </div>`)[0];
+                popup_ce0caf3b5345e4727a04e734d0876e98.setContent(html_82c37da09d1e010f8dc9b91f0780beb3);
+            
+        
+
+        circle_marker_aa2042298ab648835d0719c97383e9a4.bindPopup(popup_ce0caf3b5345e4727a04e734d0876e98)
+        ;
+
+        
+    
+    
+            var circle_marker_f913a2130a453ee065af8c5c4c86c5b5 = L.circleMarker(
+                [53.835584, 27.606082],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_365d4dd443b952e4e1ca2caf26d7db80 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_1ba6207a8494a5743c95175254e4ee1a = $(`<div id="html_1ba6207a8494a5743c95175254e4ee1a" style="width: 100.0%; height: 100.0%;">         <b>БНБ-Банк</b><br>         <b>Минск, ул. Уборевича, 176 (ТЦ «Green-Чижовка»)</b><br>             Курс покупки: 2.8905<br>             Курс продажи: 2.9095<br>         </div>`)[0];
+                popup_365d4dd443b952e4e1ca2caf26d7db80.setContent(html_1ba6207a8494a5743c95175254e4ee1a);
+            
+        
+
+        circle_marker_f913a2130a453ee065af8c5c4c86c5b5.bindPopup(popup_365d4dd443b952e4e1ca2caf26d7db80)
+        ;
+
+        
+    
+    
+            var circle_marker_62464a97daf515e508a8187b62aa064c = L.circleMarker(
+                [53.925193, 27.50835],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_626de4e5f43273f3fdf3e3c4f87d42d5 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_9fe51246573a9f19a6dad89303e738f6 = $(`<div id="html_9fe51246573a9f19a6dad89303e738f6" style="width: 100.0%; height: 100.0%;">         <b>БСБ Банк</b><br>         <b>г.Минск, Тимирязева ул., 67</b><br>             Курс покупки: 2.88<br>             Курс продажи: 2.91<br>         </div>`)[0];
+                popup_626de4e5f43273f3fdf3e3c4f87d42d5.setContent(html_9fe51246573a9f19a6dad89303e738f6);
+            
+        
+
+        circle_marker_62464a97daf515e508a8187b62aa064c.bindPopup(popup_626de4e5f43273f3fdf3e3c4f87d42d5)
+        ;
+
+        
+    
+    
+            var circle_marker_ad376737db7d48642eb0782e1f505f93 = L.circleMarker(
+                [53.905529, 27.561406],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_cd9bc446a0b53234a66e331d5d2073c9 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_51f78f2e0c690b858882634e88b0d52d = $(`<div id="html_51f78f2e0c690b858882634e88b0d52d" style="width: 100.0%; height: 100.0%;">         <b>БСБ Банк</b><br>         <b>г.Минск, Купалы ул., 25</b><br>             Курс покупки: 2.86<br>             Курс продажи: 2.91<br>         </div>`)[0];
+                popup_cd9bc446a0b53234a66e331d5d2073c9.setContent(html_51f78f2e0c690b858882634e88b0d52d);
+            
+        
+
+        circle_marker_ad376737db7d48642eb0782e1f505f93.bindPopup(popup_cd9bc446a0b53234a66e331d5d2073c9)
+        ;
+
+        
+    
+    
+            var circle_marker_d8151c79bae0bed0d641d015ba992b5b = L.circleMarker(
+                [53.908576, 27.469576],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_0b01d822056e2dea1f303a68c311b26a = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_6e0917edffc927b678d7b072c7ab1c37 = $(`<div id="html_6e0917edffc927b678d7b072c7ab1c37" style="width: 100.0%; height: 100.0%;">         <b>БСБ Банк</b><br>         <b>г.Минск, П. Глебки ул., 5</b><br>             Курс покупки: 2.88<br>             Курс продажи: 2.91<br>         </div>`)[0];
+                popup_0b01d822056e2dea1f303a68c311b26a.setContent(html_6e0917edffc927b678d7b072c7ab1c37);
+            
+        
+
+        circle_marker_d8151c79bae0bed0d641d015ba992b5b.bindPopup(popup_0b01d822056e2dea1f303a68c311b26a)
+        ;
+
+        
+    
+    
+            var circle_marker_2938f4bed61806578ea79fcd30fb2f9a = L.circleMarker(
+                [53.874918, 27.498212],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_5d3df309b3ed69a24a0fee69bf4550e3 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_f1a2a3d6767ec4867fedb90360f33ab0 = $(`<div id="html_f1a2a3d6767ec4867fedb90360f33ab0" style="width: 100.0%; height: 100.0%;">         <b>МТБанк</b><br>         <b>г. Минск, ул. Уманская, 54 (ТЦ "Глобо")</b><br>             Курс покупки: 2.89<br>             Курс продажи: 2.91<br>         </div>`)[0];
+                popup_5d3df309b3ed69a24a0fee69bf4550e3.setContent(html_f1a2a3d6767ec4867fedb90360f33ab0);
+            
+        
+
+        circle_marker_2938f4bed61806578ea79fcd30fb2f9a.bindPopup(popup_5d3df309b3ed69a24a0fee69bf4550e3)
+        ;
+
+        
+    
+    
+            var circle_marker_f5339639cda777d187fa2e2efde41c63 = L.circleMarker(
+                [53.874532, 27.498716],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_6e7f82fbcd6edf52c143289598614512 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_44e66474aec937a3a095fc8de2b8045c = $(`<div id="html_44e66474aec937a3a095fc8de2b8045c" style="width: 100.0%; height: 100.0%;">         <b>МТБанк</b><br>         <b>г. Минск, ул. Уманская, 54, ТЦ «Глобо», 1 этаж</b><br>             Курс покупки: 2.89<br>             Курс продажи: 2.91<br>         </div>`)[0];
+                popup_6e7f82fbcd6edf52c143289598614512.setContent(html_44e66474aec937a3a095fc8de2b8045c);
+            
+        
+
+        circle_marker_f5339639cda777d187fa2e2efde41c63.bindPopup(popup_6e7f82fbcd6edf52c143289598614512)
+        ;
+
+        
+    
+    
+            var circle_marker_6d815bec42c52b056d214ffb8ea89c6f = L.circleMarker(
+                [53.874579767577, 27.630109229497],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_f00f2998162e804f06c97c2f034f4bb8 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_e9ef6e06364ce8e06e8cdc179201e1e6 = $(`<div id="html_e9ef6e06364ce8e06e8cdc179201e1e6" style="width: 100.0%; height: 100.0%;">         <b>МТБанк</b><br>         <b>г. Минск, пр-т Партизанский 79 (ТЦ “Prizma”)</b><br>             Курс покупки: 2.89<br>             Курс продажи: 2.91<br>         </div>`)[0];
+                popup_f00f2998162e804f06c97c2f034f4bb8.setContent(html_e9ef6e06364ce8e06e8cdc179201e1e6);
+            
+        
+
+        circle_marker_6d815bec42c52b056d214ffb8ea89c6f.bindPopup(popup_f00f2998162e804f06c97c2f034f4bb8)
+        ;
+
+        
+    
+    
+            var circle_marker_f4519d4bbb187e60d75c980aa991a1b8 = L.circleMarker(
+                [53.859478223834, 27.674203890213],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_b2ecc386c5a841c251cc244514ff9216 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_b5480971a7853e08fe215e21fffd4b73 = $(`<div id="html_b5480971a7853e08fe215e21fffd4b73" style="width: 100.0%; height: 100.0%;">         <b>МТБанк</b><br>         <b>г. Минск, пр-т Партизанский, 150а (ТЦ МОМО)</b><br>             Курс покупки: 2.89<br>             Курс продажи: 2.91<br>         </div>`)[0];
+                popup_b2ecc386c5a841c251cc244514ff9216.setContent(html_b5480971a7853e08fe215e21fffd4b73);
+            
+        
+
+        circle_marker_f4519d4bbb187e60d75c980aa991a1b8.bindPopup(popup_b2ecc386c5a841c251cc244514ff9216)
+        ;
+
+        
+    
+    
+            var circle_marker_098e82c98c3a951b46261e33f3ccbb7c = L.circleMarker(
+                [53.89020145635, 27.554396457999],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_88c3129b068d65024870376dcc680d90 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_fdf22de39a0d43d7f207fe6ea065d439 = $(`<div id="html_fdf22de39a0d43d7f207fe6ea065d439" style="width: 100.0%; height: 100.0%;">         <b>МТБанк</b><br>         <b>г. Минск, ул. Бобруйская, 6 (ТЦ "Galileo", 3-й этаж)</b><br>             Курс покупки: 2.89<br>             Курс продажи: 2.91<br>         </div>`)[0];
+                popup_88c3129b068d65024870376dcc680d90.setContent(html_fdf22de39a0d43d7f207fe6ea065d439);
+            
+        
+
+        circle_marker_098e82c98c3a951b46261e33f3ccbb7c.bindPopup(popup_88c3129b068d65024870376dcc680d90)
+        ;
+
+        
+    
+    
+            var circle_marker_2244165b3e1ee4d5bad1a1a8f91b3844 = L.circleMarker(
+                [53.926266, 27.517472],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_2765967581dd55dfdc85bfe6a0bdaa7d = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_c86569209188dd6b48bd325c8c89212f = $(`<div id="html_c86569209188dd6b48bd325c8c89212f" style="width: 100.0%; height: 100.0%;">         <b>МТБанк</b><br>         <b>г. Минск, пр-т Победителей, 65</b><br>             Курс покупки: 2.89<br>             Курс продажи: 2.91<br>         </div>`)[0];
+                popup_2765967581dd55dfdc85bfe6a0bdaa7d.setContent(html_c86569209188dd6b48bd325c8c89212f);
+            
+        
+
+        circle_marker_2244165b3e1ee4d5bad1a1a8f91b3844.bindPopup(popup_2765967581dd55dfdc85bfe6a0bdaa7d)
+        ;
+
+        
+    
+    
+            var circle_marker_3a230c41438a214f7dd489075bb1fe21 = L.circleMarker(
+                [53.964443, 27.624021],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_06a17ff4e3e38a32dcdd9e914837c4bc = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_604e09df79bf4b67248385170a53af75 = $(`<div id="html_604e09df79bf4b67248385170a53af75" style="width: 100.0%; height: 100.0%;">         <b>МТБанк</b><br>         <b>Минский район, пересечение Логойского тракта и МКАД (ТРЦ «EXPOBEL»)</b><br>             Курс покупки: 2.89<br>             Курс продажи: 2.91<br>         </div>`)[0];
+                popup_06a17ff4e3e38a32dcdd9e914837c4bc.setContent(html_604e09df79bf4b67248385170a53af75);
+            
+        
+
+        circle_marker_3a230c41438a214f7dd489075bb1fe21.bindPopup(popup_06a17ff4e3e38a32dcdd9e914837c4bc)
+        ;
+
+        
+    
+    
+            var circle_marker_bf676a94af25203b6dee7efd7cb30873 = L.circleMarker(
+                [53.908039, 27.527327],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_150a5a8069068c09741928893b1d1137 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_fe20f95a75563d44d4f7e93532be2230 = $(`<div id="html_fe20f95a75563d44d4f7e93532be2230" style="width: 100.0%; height: 100.0%;">         <b>МТБанк</b><br>         <b>г. Минск, ул. Кальварийская, 24</b><br>             Курс покупки: 2.89<br>             Курс продажи: 2.91<br>         </div>`)[0];
+                popup_150a5a8069068c09741928893b1d1137.setContent(html_fe20f95a75563d44d4f7e93532be2230);
+            
+        
+
+        circle_marker_bf676a94af25203b6dee7efd7cb30873.bindPopup(popup_150a5a8069068c09741928893b1d1137)
+        ;
+
+        
+    
+    
+            var circle_marker_da1df82fdf3c3ad8867f872435fe8c05 = L.circleMarker(
+                [53.917538, 27.429321],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_3350dce0f4e9c5fc692ba692ffbdfeb2 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_ed7662d73b985a66c24b55c2e4d0cbef = $(`<div id="html_ed7662d73b985a66c24b55c2e4d0cbef" style="width: 100.0%; height: 100.0%;">         <b>МТБанк</b><br>         <b>г. Минск, ул. Казимировская, 6 (магазин Евроопт)</b><br>             Курс покупки: 2.89<br>             Курс продажи: 2.91<br>         </div>`)[0];
+                popup_3350dce0f4e9c5fc692ba692ffbdfeb2.setContent(html_ed7662d73b985a66c24b55c2e4d0cbef);
+            
+        
+
+        circle_marker_da1df82fdf3c3ad8867f872435fe8c05.bindPopup(popup_3350dce0f4e9c5fc692ba692ffbdfeb2)
+        ;
+
+        
+    
+    
+            var circle_marker_be284ec8c3e4562d13780bb7ca4474b0 = L.circleMarker(
+                [53.835584, 27.606082],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_f9a2b4909fcf24d1f58a1bf5fa7b45e7 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_001355f99cafc0a390bce9f48b255b7e = $(`<div id="html_001355f99cafc0a390bce9f48b255b7e" style="width: 100.0%; height: 100.0%;">         <b>МТБанк</b><br>         <b>г. Минск, ул. Уборевича, 176</b><br>             Курс покупки: 2.89<br>             Курс продажи: 2.91<br>         </div>`)[0];
+                popup_f9a2b4909fcf24d1f58a1bf5fa7b45e7.setContent(html_001355f99cafc0a390bce9f48b255b7e);
+            
+        
+
+        circle_marker_be284ec8c3e4562d13780bb7ca4474b0.bindPopup(popup_f9a2b4909fcf24d1f58a1bf5fa7b45e7)
+        ;
+
+        
+    
+    
+            var circle_marker_55fa652f146323217abb3375dd307c27 = L.circleMarker(
+                [53.84894, 27.699067],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_4747c077230d8054b861e565b2393b20 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_c4017f76dfcfa8f3942d124126d47445 = $(`<div id="html_c4017f76dfcfa8f3942d124126d47445" style="width: 100.0%; height: 100.0%;">         <b>МТБанк</b><br>         <b>г. Минск, пр-т Партизанский, 182 (GREEN)</b><br>             Курс покупки: 2.89<br>             Курс продажи: 2.91<br>         </div>`)[0];
+                popup_4747c077230d8054b861e565b2393b20.setContent(html_c4017f76dfcfa8f3942d124126d47445);
+            
+        
+
+        circle_marker_55fa652f146323217abb3375dd307c27.bindPopup(popup_4747c077230d8054b861e565b2393b20)
+        ;
+
+        
+    
+    
+            var circle_marker_97e1b588b25733e01a987612c362caa2 = L.circleMarker(
+                [53.876573, 27.625863],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_3a1450e62fe20dfc18d47c9e0532c7e0 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_f6ad72508bd1e72f690af371f4f5d905 = $(`<div id="html_f6ad72508bd1e72f690af371f4f5d905" style="width: 100.0%; height: 100.0%;">         <b>МТБанк</b><br>         <b>г. Минск, пр-т Партизанский 79 (ТЦ Prizma)</b><br>             Курс покупки: 2.89<br>             Курс продажи: 2.91<br>         </div>`)[0];
+                popup_3a1450e62fe20dfc18d47c9e0532c7e0.setContent(html_f6ad72508bd1e72f690af371f4f5d905);
+            
+        
+
+        circle_marker_97e1b588b25733e01a987612c362caa2.bindPopup(popup_3a1450e62fe20dfc18d47c9e0532c7e0)
+        ;
+
+        
+    
+    
+            var circle_marker_f2dcd811e8271b757f427f0aaa6b2eb4 = L.circleMarker(
+                [53.867023, 27.548563],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_4be9403cf1ec5c6f3c4b80f228e7513e = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_8df71e4714ffc2e8ad143e85bd1997d9 = $(`<div id="html_8df71e4714ffc2e8ad143e85bd1997d9" style="width: 100.0%; height: 100.0%;">         <b>МТБанк</b><br>         <b>г. Минск ул. Братская 18</b><br>             Курс покупки: 2.89<br>             Курс продажи: 2.91<br>         </div>`)[0];
+                popup_4be9403cf1ec5c6f3c4b80f228e7513e.setContent(html_8df71e4714ffc2e8ad143e85bd1997d9);
+            
+        
+
+        circle_marker_f2dcd811e8271b757f427f0aaa6b2eb4.bindPopup(popup_4be9403cf1ec5c6f3c4b80f228e7513e)
+        ;
+
+        
+    
+    
+            var circle_marker_d86b63a923b4b324123e396c66493dd2 = L.circleMarker(
+                [53.9165649943, 27.5572592454],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_76119a671f3e2d48dde429fec38ff600 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_59fad2175367d613336046875b063f5c = $(`<div id="html_59fad2175367d613336046875b063f5c" style="width: 100.0%; height: 100.0%;">         <b>Технобанк</b><br>         <b>ул. Кропоткина 44</b><br>             Курс покупки: 2.885<br>             Курс продажи: 2.91<br>         </div>`)[0];
+                popup_76119a671f3e2d48dde429fec38ff600.setContent(html_59fad2175367d613336046875b063f5c);
+            
+        
+
+        circle_marker_d86b63a923b4b324123e396c66493dd2.bindPopup(popup_76119a671f3e2d48dde429fec38ff600)
+        ;
+
+        
+    
+    
+            var circle_marker_b8739a4454f9e060379e9cca19969d12 = L.circleMarker(
+                [53.8982465234, 27.549922746],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_a5b96878ba89f62aaa201fe7b59fa1d3 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_784af94d1814ea9867ae1be7b73578a1 = $(`<div id="html_784af94d1814ea9867ae1be7b73578a1" style="width: 100.0%; height: 100.0%;">         <b>Технобанк</b><br>         <b>г. Минск, ул. Володарского, 4</b><br>             Курс покупки: 2.885<br>             Курс продажи: 2.91<br>         </div>`)[0];
+                popup_a5b96878ba89f62aaa201fe7b59fa1d3.setContent(html_784af94d1814ea9867ae1be7b73578a1);
+            
+        
+
+        circle_marker_b8739a4454f9e060379e9cca19969d12.bindPopup(popup_a5b96878ba89f62aaa201fe7b59fa1d3)
+        ;
+
+        
+    
+    
+            var circle_marker_d5e610aa7a81e54246354b94f155dfb7 = L.circleMarker(
+                [53.9430013296, 27.687411411],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_49cfa2893e4854d9db383ca411e6baf9 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_afbfe47ab30efc09d467a885dc87a541 = $(`<div id="html_afbfe47ab30efc09d467a885dc87a541" style="width: 100.0%; height: 100.0%;">         <b>Технобанк</b><br>         <b>г. Минск, ул. Руссиянова, 8</b><br>             Курс покупки: 2.885<br>             Курс продажи: 2.91<br>         </div>`)[0];
+                popup_49cfa2893e4854d9db383ca411e6baf9.setContent(html_afbfe47ab30efc09d467a885dc87a541);
+            
+        
+
+        circle_marker_d5e610aa7a81e54246354b94f155dfb7.bindPopup(popup_49cfa2893e4854d9db383ca411e6baf9)
+        ;
+
+        
+    
+    
+            var circle_marker_a37cfe735ecc0f59be7a90be46e0b423 = L.circleMarker(
+                [53.9318911887, 27.637019584],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_909c59f11b722ca5a297215bce35ac7f = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_39b6dffac46e7bad78857a5f8dcabb06 = $(`<div id="html_39b6dffac46e7bad78857a5f8dcabb06" style="width: 100.0%; height: 100.0%;">         <b>Технобанк</b><br>         <b>г. Минск, пр.Независимости, 117а, (вход со стороны ул.Филимонова)</b><br>             Курс покупки: 2.885<br>             Курс продажи: 2.91<br>         </div>`)[0];
+                popup_909c59f11b722ca5a297215bce35ac7f.setContent(html_39b6dffac46e7bad78857a5f8dcabb06);
+            
+        
+
+        circle_marker_a37cfe735ecc0f59be7a90be46e0b423.bindPopup(popup_909c59f11b722ca5a297215bce35ac7f)
+        ;
+
+        
+    
+    
+            var circle_marker_f1c9fe246728a604876df443049a9347 = L.circleMarker(
+                [53.884753825866, 27.565779364918],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_dc9e6e40f6f8e99ecadc806ac458e9c0 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_cfacbfeadf9e8d846329e8e5f85e6e54 = $(`<div id="html_cfacbfeadf9e8d846329e8e5f85e6e54" style="width: 100.0%; height: 100.0%;">         <b>Технобанк</b><br>         <b>г. Минск, ул. Маяковского,6</b><br>             Курс покупки: 2.885<br>             Курс продажи: 2.91<br>         </div>`)[0];
+                popup_dc9e6e40f6f8e99ecadc806ac458e9c0.setContent(html_cfacbfeadf9e8d846329e8e5f85e6e54);
+            
+        
+
+        circle_marker_f1c9fe246728a604876df443049a9347.bindPopup(popup_dc9e6e40f6f8e99ecadc806ac458e9c0)
+        ;
+
+        
+    
+    
+            var circle_marker_304ad3c83432430bab1a522f50b7a600 = L.circleMarker(
+                [53.9082470096, 27.5441675595],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_6cbc5eff7b54f20adbeb68d58cc1f55b = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_6ef560a8ae086b552c6937b08326c958 = $(`<div id="html_6ef560a8ae086b552c6937b08326c958" style="width: 100.0%; height: 100.0%;">         <b>Технобанк</b><br>         <b>г. Минск, ул. Мельникайте, 8</b><br>             Курс покупки: 2.885<br>             Курс продажи: 2.91<br>         </div>`)[0];
+                popup_6cbc5eff7b54f20adbeb68d58cc1f55b.setContent(html_6ef560a8ae086b552c6937b08326c958);
+            
+        
+
+        circle_marker_304ad3c83432430bab1a522f50b7a600.bindPopup(popup_6cbc5eff7b54f20adbeb68d58cc1f55b)
+        ;
+
+        
+    
+    
+            var circle_marker_89938d7b317a3f021e08f75134219dbc = L.circleMarker(
+                [53.9267705851, 27.5178023314],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_a94f31f66de520cbe8f00c618d55eb01 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_7c6584a764de1423a896fef69e8ec71f = $(`<div id="html_7c6584a764de1423a896fef69e8ec71f" style="width: 100.0%; height: 100.0%;">         <b>Технобанк</b><br>         <b>г. Минск, пр. Победителей, 65-1, ТРЦ «Замок»</b><br>             Курс покупки: 2.885<br>             Курс продажи: 2.91<br>         </div>`)[0];
+                popup_a94f31f66de520cbe8f00c618d55eb01.setContent(html_7c6584a764de1423a896fef69e8ec71f);
+            
+        
+
+        circle_marker_89938d7b317a3f021e08f75134219dbc.bindPopup(popup_a94f31f66de520cbe8f00c618d55eb01)
+        ;
+
+        
+    
+    
+            var circle_marker_55dbc02d334da5eb4887c5d9b5ba14a4 = L.circleMarker(
+                [53.926345885399, 27.518212789688],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_4debf92d9c3f1d12c78b8aa88a8fd8ec = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_54afa63462290b012bf1c06c1a03b655 = $(`<div id="html_54afa63462290b012bf1c06c1a03b655" style="width: 100.0%; height: 100.0%;">         <b>БНБ-Банк</b><br>         <b>Минск, пр-т Победителей, 65 (ТЦ «Замок»)</b><br>             Курс покупки: 2.8905<br>             Курс продажи: 2.908<br>         </div>`)[0];
+                popup_4debf92d9c3f1d12c78b8aa88a8fd8ec.setContent(html_54afa63462290b012bf1c06c1a03b655);
+            
+        
+
+        circle_marker_55dbc02d334da5eb4887c5d9b5ba14a4.bindPopup(popup_4debf92d9c3f1d12c78b8aa88a8fd8ec)
+        ;
+
+        
+    
+    
+            var circle_marker_6b06eadb37db0d44affb66b1c539a7e5 = L.circleMarker(
+                [53.927832074704, 27.433165060188],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_f2874aeb755e370fc3ce53555a40a8da = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_c2166b13caefb02eff32bf540abbda04 = $(`<div id="html_c2166b13caefb02eff32bf540abbda04" style="width: 100.0%; height: 100.0%;">         <b>БНБ-Банк</b><br>         <b>Минск, ул. Налибокская, 36 (ТЦ «Квадро»)</b><br>             Курс покупки: 2.8<br>             Курс продажи: 2.908<br>         </div>`)[0];
+                popup_f2874aeb755e370fc3ce53555a40a8da.setContent(html_c2166b13caefb02eff32bf540abbda04);
+            
+        
+
+        circle_marker_6b06eadb37db0d44affb66b1c539a7e5.bindPopup(popup_f2874aeb755e370fc3ce53555a40a8da)
+        ;
+
+        
+    
+    
+            var circle_marker_351966daa617ca28f3d7fd5b8daa91de = L.circleMarker(
+                [53.908080068822, 27.484298965637],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_d8a4a3d1c304815ff51fd23a181e5ffc = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_ff1c8160f5424ed021bf2a82b2206396 = $(`<div id="html_ff1c8160f5424ed021bf2a82b2206396" style="width: 100.0%; height: 100.0%;">         <b>БНБ-Банк</b><br>         <b>Минск, ул. Притыцкого, 29 (ТЦ «Тивали»)</b><br>             Курс покупки: 2.8<br>             Курс продажи: 2.908<br>         </div>`)[0];
+                popup_d8a4a3d1c304815ff51fd23a181e5ffc.setContent(html_ff1c8160f5424ed021bf2a82b2206396);
+            
+        
+
+        circle_marker_351966daa617ca28f3d7fd5b8daa91de.bindPopup(popup_d8a4a3d1c304815ff51fd23a181e5ffc)
+        ;
+
+        
+    
+    
+            var circle_marker_e20d14e633eb82fd90d804803698bb6f = L.circleMarker(
+                [53.933698, 27.652534],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_dd504e0ee45f5b0ba4394ba4e8e9a784 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_cde75f00f60429e25a767cb6111fa81e = $(`<div id="html_cde75f00f60429e25a767cb6111fa81e" style="width: 100.0%; height: 100.0%;">         <b>БНБ-Банк</b><br>         <b>Минск, ул. Мстиславца, 11 (ТЦ «Dana Mall»)</b><br>             Курс покупки: 2.8<br>             Курс продажи: 2.908<br>         </div>`)[0];
+                popup_dd504e0ee45f5b0ba4394ba4e8e9a784.setContent(html_cde75f00f60429e25a767cb6111fa81e);
+            
+        
+
+        circle_marker_e20d14e633eb82fd90d804803698bb6f.bindPopup(popup_dd504e0ee45f5b0ba4394ba4e8e9a784)
+        ;
+
+        
+    
+    
+            var circle_marker_9e0ef1bc741b1ee2f518239aa239cb0d = L.circleMarker(
+                [53.964443, 27.624021],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_28e6c5a35b4b13beba4688d077818331 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_b5278b7f37a46c664a0128b44c59b3cd = $(`<div id="html_b5278b7f37a46c664a0128b44c59b3cd" style="width: 100.0%; height: 100.0%;">         <b>БНБ-Банк</b><br>         <b>Минский район, Боровлянский с/с, 74/1 (ТЦ «Экспобел»)</b><br>             Курс покупки: 2.8975<br>             Курс продажи: 2.908<br>         </div>`)[0];
+                popup_28e6c5a35b4b13beba4688d077818331.setContent(html_b5278b7f37a46c664a0128b44c59b3cd);
+            
+        
+
+        circle_marker_9e0ef1bc741b1ee2f518239aa239cb0d.bindPopup(popup_28e6c5a35b4b13beba4688d077818331)
+        ;
+
+        
+    
+    
+            var circle_marker_a57e56e912b26bbe8d0579f291df17ca = L.circleMarker(
+                [53.88496, 27.451042],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_b53dab542c1df356375c47c13ebfb1cc = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_40204be567853bc1cdc07e905027a728 = $(`<div id="html_40204be567853bc1cdc07e905027a728" style="width: 100.0%; height: 100.0%;">         <b>БНБ-Банк</b><br>         <b>г. Минск, ул. Шаранговича, 21 (ТЦ «Гудвил»)</b><br>             Курс покупки: 2.8<br>             Курс продажи: 2.908<br>         </div>`)[0];
+                popup_b53dab542c1df356375c47c13ebfb1cc.setContent(html_40204be567853bc1cdc07e905027a728);
+            
+        
+
+        circle_marker_a57e56e912b26bbe8d0579f291df17ca.bindPopup(popup_b53dab542c1df356375c47c13ebfb1cc)
+        ;
+
+        
+    
+    
+            var circle_marker_43d07cec1ad3591b5803926cd7cc112e = L.circleMarker(
+                [53.861235, 27.638305],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_91359a0bf14b644a593e6e294c5d4a5f = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_fa7b647c5d13bf28fcdc5f4cce209253 = $(`<div id="html_fa7b647c5d13bf28fcdc5f4cce209253" style="width: 100.0%; height: 100.0%;">         <b>БНБ-Банк</b><br>         <b>Минск, ул. Рудобельская,3 (ТЦ «Greentime»)</b><br>             Курс покупки: 2.8<br>             Курс продажи: 2.908<br>         </div>`)[0];
+                popup_91359a0bf14b644a593e6e294c5d4a5f.setContent(html_fa7b647c5d13bf28fcdc5f4cce209253);
+            
+        
+
+        circle_marker_43d07cec1ad3591b5803926cd7cc112e.bindPopup(popup_91359a0bf14b644a593e6e294c5d4a5f)
+        ;
+
+        
+    
+    
+            var circle_marker_394e67d4ac475fc3ffd7eaa8b44ff54b = L.circleMarker(
+                [53.867023, 27.548563],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_699735c6b2d6d2016172e553f2604ce8 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_2933a50debd6b78ae46b962264455acb = $(`<div id="html_2933a50debd6b78ae46b962264455acb" style="width: 100.0%; height: 100.0%;">         <b>БНБ-Банк</b><br>         <b>Минск, ул. Братская, 18 (ТОЦ «Aвиа Молл»), нулевой этаж</b><br>             Курс покупки: 2.8905<br>             Курс продажи: 2.908<br>         </div>`)[0];
+                popup_699735c6b2d6d2016172e553f2604ce8.setContent(html_2933a50debd6b78ae46b962264455acb);
+            
+        
+
+        circle_marker_394e67d4ac475fc3ffd7eaa8b44ff54b.bindPopup(popup_699735c6b2d6d2016172e553f2604ce8)
+        ;
+
+        
+    
+    
+            var circle_marker_271d99cfaf3a066a2e60b4e686db793e = L.circleMarker(
+                [53.876573, 27.625863],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_e0e24e6550691b79384c55ebed8d0f4c = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_390aef64fca027c69f13e011bee85ac4 = $(`<div id="html_390aef64fca027c69f13e011bee85ac4" style="width: 100.0%; height: 100.0%;">         <b>БНБ-Банк</b><br>         <b>Минск, пр-т. Партизанский, 79 (ТЦ «Prizma»)</b><br>             Курс покупки: 2.8<br>             Курс продажи: 2.908<br>         </div>`)[0];
+                popup_e0e24e6550691b79384c55ebed8d0f4c.setContent(html_390aef64fca027c69f13e011bee85ac4);
+            
+        
+
+        circle_marker_271d99cfaf3a066a2e60b4e686db793e.bindPopup(popup_e0e24e6550691b79384c55ebed8d0f4c)
+        ;
+
+        
+    
+    
+            var circle_marker_a40c5d49414de630499e2c0953fffdf6 = L.circleMarker(
+                [53.866933, 27.693389],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_218ea5f10b2b6602686cca005a5f2018 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_04b1073668e514c70cb2841a44a3c356 = $(`<div id="html_04b1073668e514c70cb2841a44a3c356" style="width: 100.0%; height: 100.0%;">         <b>БНБ-Банк</b><br>         <b>Минская область, Минский район, Новодворский с/с, район д. Большое Стиклево, 126 (ТЦ «Яркий»)</b><br>             Курс покупки: 2.8<br>             Курс продажи: 2.908<br>         </div>`)[0];
+                popup_218ea5f10b2b6602686cca005a5f2018.setContent(html_04b1073668e514c70cb2841a44a3c356);
+            
+        
+
+        circle_marker_a40c5d49414de630499e2c0953fffdf6.bindPopup(popup_218ea5f10b2b6602686cca005a5f2018)
+        ;
+
+        
+    
+    
+            var circle_marker_a6b7510414e3e5aa75dc616a69bace29 = L.circleMarker(
+                [53.936303, 27.67323],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_2cdfe5a2c3fdac9bc146070d6ce25b31 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_39f8e32f9487c6f22bc09c347a5e0916 = $(`<div id="html_39f8e32f9487c6f22bc09c347a5e0916" style="width: 100.0%; height: 100.0%;">         <b>БСБ Банк</b><br>         <b>г.Минск, Независимости пр., 154</b><br>             Курс покупки: 2.897<br>             Курс продажи: 2.908<br>         </div>`)[0];
+                popup_2cdfe5a2c3fdac9bc146070d6ce25b31.setContent(html_39f8e32f9487c6f22bc09c347a5e0916);
+            
+        
+
+        circle_marker_a6b7510414e3e5aa75dc616a69bace29.bindPopup(popup_2cdfe5a2c3fdac9bc146070d6ce25b31)
+        ;
+
+        
+    
+    
+            var circle_marker_b5a8919423daeab09430e11b081eb6ab = L.circleMarker(
+                [53.926449, 27.518349],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_1535abf3b3314c91b8fdf9bbefc248a0 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_77d215bb5ed6a2eacec2807a40f2b526 = $(`<div id="html_77d215bb5ed6a2eacec2807a40f2b526" style="width: 100.0%; height: 100.0%;">         <b>БСБ Банк</b><br>         <b>г.Минск, Победителей пр., 65</b><br>             Курс покупки: 2.88<br>             Курс продажи: 2.908<br>         </div>`)[0];
+                popup_1535abf3b3314c91b8fdf9bbefc248a0.setContent(html_77d215bb5ed6a2eacec2807a40f2b526);
+            
+        
+
+        circle_marker_b5a8919423daeab09430e11b081eb6ab.bindPopup(popup_1535abf3b3314c91b8fdf9bbefc248a0)
+        ;
+
+        
+    
+    
+            var circle_marker_1c771ea08796ff629c0de3f1e2a1973c = L.circleMarker(
+                [53.964257201888, 27.624696331462],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_6a76d9d6e81c1adebae6dfe01c0ecc64 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_43c1a4eb8a081362bb5eec8946fc3b43 = $(`<div id="html_43c1a4eb8a081362bb5eec8946fc3b43" style="width: 100.0%; height: 100.0%;">         <b>СтатусБанк</b><br>         <b>Минск и Минский р-н, Минская обл., Минский район, Боровлянский с/с, 74A, район д.Боровая,ТРЦ "Expobel" (1 этаж)</b><br>             Курс покупки: 2.897<br>             Курс продажи: 2.908<br>         </div>`)[0];
+                popup_6a76d9d6e81c1adebae6dfe01c0ecc64.setContent(html_43c1a4eb8a081362bb5eec8946fc3b43);
+            
+        
+
+        circle_marker_1c771ea08796ff629c0de3f1e2a1973c.bindPopup(popup_6a76d9d6e81c1adebae6dfe01c0ecc64)
+        ;
+
+        
+    
+    
+            var circle_marker_2d32c5f2405e743e99c89daabf57bff8 = L.circleMarker(
+                [53.936242242177, 27.67325231314],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_2beff421172493c664e2c2cc09311a78 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_3b340d8b7f072490847e4357ddb31357 = $(`<div id="html_3b340d8b7f072490847e4357ddb31357" style="width: 100.0%; height: 100.0%;">         <b>СтатусБанк</b><br>         <b>Минск и Минский р-н, г. Минск, пр. Независимости, 154,ТЦ "Корона"</b><br>             Курс покупки: 2.897<br>             Курс продажи: 2.908<br>         </div>`)[0];
+                popup_2beff421172493c664e2c2cc09311a78.setContent(html_3b340d8b7f072490847e4357ddb31357);
+            
+        
+
+        circle_marker_2d32c5f2405e743e99c89daabf57bff8.bindPopup(popup_2beff421172493c664e2c2cc09311a78)
+        ;
+
+        
+    
+    
+            var circle_marker_a8f06994f3145e16ccd204d833ce23d9 = L.circleMarker(
+                [53.915008, 27.560412],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_aa439a919fc2ad7b1b9646322910cc2a = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_9f3ef2ab3244e9d14e3249391bbb539a = $(`<div id="html_9f3ef2ab3244e9d14e3249391bbb539a" style="width: 100.0%; height: 100.0%;">         <b>Паритетбанк</b><br>         <b>г. Минск, улица Киселева 61А</b><br>             Курс покупки: 2.885<br>             Курс продажи: 2.908<br>         </div>`)[0];
+                popup_aa439a919fc2ad7b1b9646322910cc2a.setContent(html_9f3ef2ab3244e9d14e3249391bbb539a);
+            
+        
+
+        circle_marker_a8f06994f3145e16ccd204d833ce23d9.bindPopup(popup_aa439a919fc2ad7b1b9646322910cc2a)
+        ;
+
+        
+    
+    
+            var circle_marker_f1258053dde9779b4754f3df0d5927e9 = L.circleMarker(
+                [53.955501, 27.611337],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_4d329545eda198ce307a122bbee45e60 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_4a5ae0dda8a6b96c5dd00c2efe8c6157 = $(`<div id="html_4a5ae0dda8a6b96c5dd00c2efe8c6157" style="width: 100.0%; height: 100.0%;">         <b>Паритетбанк</b><br>         <b>г. Минск, улица Гамарника 9к4</b><br>             Курс покупки: 2.89<br>             Курс продажи: 2.908<br>         </div>`)[0];
+                popup_4d329545eda198ce307a122bbee45e60.setContent(html_4a5ae0dda8a6b96c5dd00c2efe8c6157);
+            
+        
+
+        circle_marker_f1258053dde9779b4754f3df0d5927e9.bindPopup(popup_4d329545eda198ce307a122bbee45e60)
+        ;
+
+        
+    
+    
+            var circle_marker_4538a485ecb8959e73b23da0883bfb4a = L.circleMarker(
+                [53.891473, 27.553198],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_a9bb757ffb488d70dfe43c1be4e837d6 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_cfd36f9c8513cc60e9e3c7cea0b67a20 = $(`<div id="html_cfd36f9c8513cc60e9e3c7cea0b67a20" style="width: 100.0%; height: 100.0%;">         <b>Паритетбанк</b><br>         <b>г. Минск, улица Бобруйская 15</b><br>             Курс покупки: 2.878<br>             Курс продажи: 2.908<br>         </div>`)[0];
+                popup_a9bb757ffb488d70dfe43c1be4e837d6.setContent(html_cfd36f9c8513cc60e9e3c7cea0b67a20);
+            
+        
+
+        circle_marker_4538a485ecb8959e73b23da0883bfb4a.bindPopup(popup_a9bb757ffb488d70dfe43c1be4e837d6)
+        ;
+
+        
+    
+    
+            var circle_marker_0354379506fd6939f0dd230030b8a29d = L.circleMarker(
+                [53.964287, 27.623771],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_e84ba9e3a62c93027796bfd58ea1ee96 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_c0f54295344a8fc681a492c2a55710e3 = $(`<div id="html_c0f54295344a8fc681a492c2a55710e3" style="width: 100.0%; height: 100.0%;">         <b>Паритетбанк</b><br>         <b>г. Минск, Боровлянский сельсовет 74</b><br>             Курс покупки: 2.89<br>             Курс продажи: 2.908<br>         </div>`)[0];
+                popup_e84ba9e3a62c93027796bfd58ea1ee96.setContent(html_c0f54295344a8fc681a492c2a55710e3);
+            
+        
+
+        circle_marker_0354379506fd6939f0dd230030b8a29d.bindPopup(popup_e84ba9e3a62c93027796bfd58ea1ee96)
+        ;
+
+        
+    
+    
+            var circle_marker_17f7dbf7ad60c47926241fd1ac694105 = L.circleMarker(
+                [53.90595, 27.43655],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_564c04b46d0676f18d13cfd5294cd45b = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_4171f4c7f5b482afd973847a2c5fc0b7 = $(`<div id="html_4171f4c7f5b482afd973847a2c5fc0b7" style="width: 100.0%; height: 100.0%;">         <b>Паритетбанк</b><br>         <b>г. Минск, улица Притыцкого 97 - 463</b><br>             Курс покупки: 2.89<br>             Курс продажи: 2.908<br>         </div>`)[0];
+                popup_564c04b46d0676f18d13cfd5294cd45b.setContent(html_4171f4c7f5b482afd973847a2c5fc0b7);
+            
+        
+
+        circle_marker_17f7dbf7ad60c47926241fd1ac694105.bindPopup(popup_564c04b46d0676f18d13cfd5294cd45b)
+        ;
+
+        
+    
+    
+            var circle_marker_b96c78e4da5dbf0f1de0215f6db0cf99 = L.circleMarker(
+                [53.870304, 27.547108],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_f69cc49db4477c3f33fd4205ad6813a1 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_a9d945e5e52059e82634a2b43155165a = $(`<div id="html_a9d945e5e52059e82634a2b43155165a" style="width: 100.0%; height: 100.0%;">         <b>Паритетбанк</b><br>         <b>г. Минск, проспект Мира 4</b><br>             Курс покупки: 2.89<br>             Курс продажи: 2.908<br>         </div>`)[0];
+                popup_f69cc49db4477c3f33fd4205ad6813a1.setContent(html_a9d945e5e52059e82634a2b43155165a);
+            
+        
+
+        circle_marker_b96c78e4da5dbf0f1de0215f6db0cf99.bindPopup(popup_f69cc49db4477c3f33fd4205ad6813a1)
+        ;
+
+        
+    
+    
+            var circle_marker_c1651b715389b80e4621f03590ca04ee = L.circleMarker(
+                [53.867179, 27.548504],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_d32475ea4aaa932132feb5218265c258 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_22a23018dbbd7393b12555eb245b25ee = $(`<div id="html_22a23018dbbd7393b12555eb245b25ee" style="width: 100.0%; height: 100.0%;">         <b>Паритетбанк</b><br>         <b>г. Минск, улица Братская 18</b><br>             Курс покупки: 2.89<br>             Курс продажи: 2.908<br>         </div>`)[0];
+                popup_d32475ea4aaa932132feb5218265c258.setContent(html_22a23018dbbd7393b12555eb245b25ee);
+            
+        
+
+        circle_marker_c1651b715389b80e4621f03590ca04ee.bindPopup(popup_d32475ea4aaa932132feb5218265c258)
+        ;
+
+        
+    
+    
+            var circle_marker_d607ff1dbfda314fad7060595333e26e = L.circleMarker(
+                [53.867199, 27.548554],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_9699ed71d85f826bd9cddae74f84d046 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_fe5dc2b00f1f439a417344849dadb01b = $(`<div id="html_fe5dc2b00f1f439a417344849dadb01b" style="width: 100.0%; height: 100.0%;">         <b>Паритетбанк</b><br>         <b>г. Минск, улица Братская 18</b><br>             Курс покупки: 2.89<br>             Курс продажи: 2.908<br>         </div>`)[0];
+                popup_9699ed71d85f826bd9cddae74f84d046.setContent(html_fe5dc2b00f1f439a417344849dadb01b);
+            
+        
+
+        circle_marker_d607ff1dbfda314fad7060595333e26e.bindPopup(popup_9699ed71d85f826bd9cddae74f84d046)
+        ;
+
+        
+    
+    
+            var circle_marker_3d1b20fb918670cd487b801f497b0b2c = L.circleMarker(
+                [53.890128, 27.554689],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_95b27c0d7fb6ca3c4256157628a57f97 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_82a2656f6eaa944e1f79c22c9abb285d = $(`<div id="html_82a2656f6eaa944e1f79c22c9abb285d" style="width: 100.0%; height: 100.0%;">         <b>Банк РРБ</b><br>         <b>г. Минск, ул. Бобруйская, 6 (ТРЦ Galileo)</b><br>             Курс покупки: 2.897<br>             Курс продажи: 2.908<br>         </div>`)[0];
+                popup_95b27c0d7fb6ca3c4256157628a57f97.setContent(html_82a2656f6eaa944e1f79c22c9abb285d);
+            
+        
+
+        circle_marker_3d1b20fb918670cd487b801f497b0b2c.bindPopup(popup_95b27c0d7fb6ca3c4256157628a57f97)
+        ;
+
+        
+    
+    
+            var circle_marker_0d058adefe8f826dfdafacb31c7a4063 = L.circleMarker(
+                [53.884662, 27.56573],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_a0f26d326593731a243a77cd188e9f7f = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_8747fd87008da46b6c1037351e11e040 = $(`<div id="html_8747fd87008da46b6c1037351e11e040" style="width: 100.0%; height: 100.0%;">         <b>БНБ-Банк</b><br>         <b>г. Минск, ул. Маяковского, 6 (ТЦ «Червенский»)</b><br>             Курс покупки: 2.8905<br>             Курс продажи: 2.9095<br>         </div>`)[0];
+                popup_a0f26d326593731a243a77cd188e9f7f.setContent(html_8747fd87008da46b6c1037351e11e040);
+            
+        
+
+        circle_marker_0d058adefe8f826dfdafacb31c7a4063.bindPopup(popup_a0f26d326593731a243a77cd188e9f7f)
+        ;
+
+        
+    
+    
+            var circle_marker_e59f0217c9b0940bd34225b64507b240 = L.circleMarker(
+                [53.84894, 27.699067],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_036ca6b8da43d0920b54f82fd0f71b15 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_abb93884a4b71878741bf3f3a43e7aeb = $(`<div id="html_abb93884a4b71878741bf3f3a43e7aeb" style="width: 100.0%; height: 100.0%;">         <b>БНБ-Банк</b><br>         <b>Минск, пр-т. Партизанский, 182 (ТЦ «Green-Шабаны»)</b><br>             Курс покупки: 2.8905<br>             Курс продажи: 2.9095<br>         </div>`)[0];
+                popup_036ca6b8da43d0920b54f82fd0f71b15.setContent(html_abb93884a4b71878741bf3f3a43e7aeb);
+            
+        
+
+        circle_marker_e59f0217c9b0940bd34225b64507b240.bindPopup(popup_036ca6b8da43d0920b54f82fd0f71b15)
+        ;
+
+        
+    
+    
+            var circle_marker_d1d6a30df11ecd7ef56c5e684d9becde = L.circleMarker(
+                [53.835584, 27.606082],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_95e4fbe44991ab0ae07a5cb886bc07fd = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_3daa75f5add546afc229a98bab1c7544 = $(`<div id="html_3daa75f5add546afc229a98bab1c7544" style="width: 100.0%; height: 100.0%;">         <b>БНБ-Банк</b><br>         <b>Минск, ул. Уборевича, 176 (ТЦ «Green-Чижовка»)</b><br>             Курс покупки: 2.8905<br>             Курс продажи: 2.9095<br>         </div>`)[0];
+                popup_95e4fbe44991ab0ae07a5cb886bc07fd.setContent(html_3daa75f5add546afc229a98bab1c7544);
+            
+        
+
+        circle_marker_d1d6a30df11ecd7ef56c5e684d9becde.bindPopup(popup_95e4fbe44991ab0ae07a5cb886bc07fd)
+        ;
+
+        
+    
+    
+            var circle_marker_79db370c07dee82c35bb0f7230574407 = L.circleMarker(
+                [53.925193, 27.50835],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_b55189dd180e150b92e0407609473196 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_5099f1ec7907883b76f3e2b4c2ff9051 = $(`<div id="html_5099f1ec7907883b76f3e2b4c2ff9051" style="width: 100.0%; height: 100.0%;">         <b>БСБ Банк</b><br>         <b>г.Минск, Тимирязева ул., 67</b><br>             Курс покупки: 2.88<br>             Курс продажи: 2.91<br>         </div>`)[0];
+                popup_b55189dd180e150b92e0407609473196.setContent(html_5099f1ec7907883b76f3e2b4c2ff9051);
+            
+        
+
+        circle_marker_79db370c07dee82c35bb0f7230574407.bindPopup(popup_b55189dd180e150b92e0407609473196)
+        ;
+
+        
+    
+    
+            var circle_marker_891b229f43120caac5f35ecd0bf0499c = L.circleMarker(
+                [53.905529, 27.561406],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_ccf8d8d40b67a654f093449da79e7a01 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_8886fd529874050b239566d147cacbc7 = $(`<div id="html_8886fd529874050b239566d147cacbc7" style="width: 100.0%; height: 100.0%;">         <b>БСБ Банк</b><br>         <b>г.Минск, Купалы ул., 25</b><br>             Курс покупки: 2.86<br>             Курс продажи: 2.91<br>         </div>`)[0];
+                popup_ccf8d8d40b67a654f093449da79e7a01.setContent(html_8886fd529874050b239566d147cacbc7);
+            
+        
+
+        circle_marker_891b229f43120caac5f35ecd0bf0499c.bindPopup(popup_ccf8d8d40b67a654f093449da79e7a01)
+        ;
+
+        
+    
+    
+            var circle_marker_968512f74929b6d3c2478fb56ed40c68 = L.circleMarker(
+                [53.908576, 27.469576],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_30c9b75f4050a6827c3f95b21ab31546 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_ec873abfefb4486ebf04ffb3a5ba824c = $(`<div id="html_ec873abfefb4486ebf04ffb3a5ba824c" style="width: 100.0%; height: 100.0%;">         <b>БСБ Банк</b><br>         <b>г.Минск, П. Глебки ул., 5</b><br>             Курс покупки: 2.88<br>             Курс продажи: 2.91<br>         </div>`)[0];
+                popup_30c9b75f4050a6827c3f95b21ab31546.setContent(html_ec873abfefb4486ebf04ffb3a5ba824c);
+            
+        
+
+        circle_marker_968512f74929b6d3c2478fb56ed40c68.bindPopup(popup_30c9b75f4050a6827c3f95b21ab31546)
+        ;
+
+        
+    
+    
+            var circle_marker_6856c85fcd66b8203267e24c62334cca = L.circleMarker(
+                [53.874918, 27.498212],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_bb8a2ce5858971095b0571fd6abd3cba = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_bfb40bf792da254882b09d1c49254519 = $(`<div id="html_bfb40bf792da254882b09d1c49254519" style="width: 100.0%; height: 100.0%;">         <b>МТБанк</b><br>         <b>г. Минск, ул. Уманская, 54 (ТЦ "Глобо")</b><br>             Курс покупки: 2.89<br>             Курс продажи: 2.91<br>         </div>`)[0];
+                popup_bb8a2ce5858971095b0571fd6abd3cba.setContent(html_bfb40bf792da254882b09d1c49254519);
+            
+        
+
+        circle_marker_6856c85fcd66b8203267e24c62334cca.bindPopup(popup_bb8a2ce5858971095b0571fd6abd3cba)
+        ;
+
+        
+    
+    
+            var circle_marker_145b4ea3879e2ca7f4a98816fa299076 = L.circleMarker(
+                [53.874532, 27.498716],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_4a40597de209e0d043ef14235a7fd2e8 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_388c7042304eee82fa8d6548658ff256 = $(`<div id="html_388c7042304eee82fa8d6548658ff256" style="width: 100.0%; height: 100.0%;">         <b>МТБанк</b><br>         <b>г. Минск, ул. Уманская, 54, ТЦ «Глобо», 1 этаж</b><br>             Курс покупки: 2.89<br>             Курс продажи: 2.91<br>         </div>`)[0];
+                popup_4a40597de209e0d043ef14235a7fd2e8.setContent(html_388c7042304eee82fa8d6548658ff256);
+            
+        
+
+        circle_marker_145b4ea3879e2ca7f4a98816fa299076.bindPopup(popup_4a40597de209e0d043ef14235a7fd2e8)
+        ;
+
+        
+    
+    
+            var circle_marker_b6e599b58ff25d74981a3272e52d46fc = L.circleMarker(
+                [53.874579767577, 27.630109229497],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_397a75f603e304b7c800314676288c96 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_bb520fccfb4588cb851f5533b4807706 = $(`<div id="html_bb520fccfb4588cb851f5533b4807706" style="width: 100.0%; height: 100.0%;">         <b>МТБанк</b><br>         <b>г. Минск, пр-т Партизанский 79 (ТЦ “Prizma”)</b><br>             Курс покупки: 2.89<br>             Курс продажи: 2.91<br>         </div>`)[0];
+                popup_397a75f603e304b7c800314676288c96.setContent(html_bb520fccfb4588cb851f5533b4807706);
+            
+        
+
+        circle_marker_b6e599b58ff25d74981a3272e52d46fc.bindPopup(popup_397a75f603e304b7c800314676288c96)
+        ;
+
+        
+    
+    
+            var circle_marker_da64c7f6d42a58fae09fc44a8f759d8e = L.circleMarker(
+                [53.859478223834, 27.674203890213],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_eb2be7c6bd18f6a93bb7f35dd0ebf7be = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_e89faddcbd4801aa0964396d8887b53c = $(`<div id="html_e89faddcbd4801aa0964396d8887b53c" style="width: 100.0%; height: 100.0%;">         <b>МТБанк</b><br>         <b>г. Минск, пр-т Партизанский, 150а (ТЦ МОМО)</b><br>             Курс покупки: 2.89<br>             Курс продажи: 2.91<br>         </div>`)[0];
+                popup_eb2be7c6bd18f6a93bb7f35dd0ebf7be.setContent(html_e89faddcbd4801aa0964396d8887b53c);
+            
+        
+
+        circle_marker_da64c7f6d42a58fae09fc44a8f759d8e.bindPopup(popup_eb2be7c6bd18f6a93bb7f35dd0ebf7be)
+        ;
+
+        
+    
+    
+            var circle_marker_024538b628c6fbe2fe702e0971ba440c = L.circleMarker(
+                [53.89020145635, 27.554396457999],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_86a3cb8740e60d9a59d50bfbd8672a11 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_ac3fb0354ed542933c7888aa94d9f15b = $(`<div id="html_ac3fb0354ed542933c7888aa94d9f15b" style="width: 100.0%; height: 100.0%;">         <b>МТБанк</b><br>         <b>г. Минск, ул. Бобруйская, 6 (ТЦ "Galileo", 3-й этаж)</b><br>             Курс покупки: 2.89<br>             Курс продажи: 2.91<br>         </div>`)[0];
+                popup_86a3cb8740e60d9a59d50bfbd8672a11.setContent(html_ac3fb0354ed542933c7888aa94d9f15b);
+            
+        
+
+        circle_marker_024538b628c6fbe2fe702e0971ba440c.bindPopup(popup_86a3cb8740e60d9a59d50bfbd8672a11)
+        ;
+
+        
+    
+    
+            var circle_marker_994fc396943482df42a70e3d67f47bf4 = L.circleMarker(
+                [53.926266, 27.517472],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_8dbc892a20be235e40c7959fabb032e0 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_2ebf5bc2fd4ef5011e82bae3585c7f7c = $(`<div id="html_2ebf5bc2fd4ef5011e82bae3585c7f7c" style="width: 100.0%; height: 100.0%;">         <b>МТБанк</b><br>         <b>г. Минск, пр-т Победителей, 65</b><br>             Курс покупки: 2.89<br>             Курс продажи: 2.91<br>         </div>`)[0];
+                popup_8dbc892a20be235e40c7959fabb032e0.setContent(html_2ebf5bc2fd4ef5011e82bae3585c7f7c);
+            
+        
+
+        circle_marker_994fc396943482df42a70e3d67f47bf4.bindPopup(popup_8dbc892a20be235e40c7959fabb032e0)
+        ;
+
+        
+    
+    
+            var circle_marker_ac68dfa344d72a09e6f0a086d0af1c28 = L.circleMarker(
+                [53.964443, 27.624021],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_a742c6c579d6b90c5aff7799b1e461d8 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_bf4c3667f8a595ca75e4cbbd5c2cc523 = $(`<div id="html_bf4c3667f8a595ca75e4cbbd5c2cc523" style="width: 100.0%; height: 100.0%;">         <b>МТБанк</b><br>         <b>Минский район, пересечение Логойского тракта и МКАД (ТРЦ «EXPOBEL»)</b><br>             Курс покупки: 2.89<br>             Курс продажи: 2.91<br>         </div>`)[0];
+                popup_a742c6c579d6b90c5aff7799b1e461d8.setContent(html_bf4c3667f8a595ca75e4cbbd5c2cc523);
+            
+        
+
+        circle_marker_ac68dfa344d72a09e6f0a086d0af1c28.bindPopup(popup_a742c6c579d6b90c5aff7799b1e461d8)
+        ;
+
+        
+    
+    
+            var circle_marker_67c98d072b9435a405586912e5bda374 = L.circleMarker(
+                [53.908039, 27.527327],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_9e487dacce1293d15a64cc4451363f93 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_555cbbb27bf73dc1ab1bdd5935bcef87 = $(`<div id="html_555cbbb27bf73dc1ab1bdd5935bcef87" style="width: 100.0%; height: 100.0%;">         <b>МТБанк</b><br>         <b>г. Минск, ул. Кальварийская, 24</b><br>             Курс покупки: 2.89<br>             Курс продажи: 2.91<br>         </div>`)[0];
+                popup_9e487dacce1293d15a64cc4451363f93.setContent(html_555cbbb27bf73dc1ab1bdd5935bcef87);
+            
+        
+
+        circle_marker_67c98d072b9435a405586912e5bda374.bindPopup(popup_9e487dacce1293d15a64cc4451363f93)
+        ;
+
+        
+    
+    
+            var circle_marker_4888695db49188393130ea2fc6272880 = L.circleMarker(
+                [53.917538, 27.429321],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_9fca966a56583ca4734475cea43c7bc9 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_0decfea920c68eeb853bbe11e23a925e = $(`<div id="html_0decfea920c68eeb853bbe11e23a925e" style="width: 100.0%; height: 100.0%;">         <b>МТБанк</b><br>         <b>г. Минск, ул. Казимировская, 6 (магазин Евроопт)</b><br>             Курс покупки: 2.89<br>             Курс продажи: 2.91<br>         </div>`)[0];
+                popup_9fca966a56583ca4734475cea43c7bc9.setContent(html_0decfea920c68eeb853bbe11e23a925e);
+            
+        
+
+        circle_marker_4888695db49188393130ea2fc6272880.bindPopup(popup_9fca966a56583ca4734475cea43c7bc9)
+        ;
+
+        
+    
+    
+            var circle_marker_ea37bed55ad758ca121badd2082665ac = L.circleMarker(
+                [53.835584, 27.606082],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_1e516665499fadfbd4f8284ab49415f8 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_f160cc8ee1aac936c127733aeafac758 = $(`<div id="html_f160cc8ee1aac936c127733aeafac758" style="width: 100.0%; height: 100.0%;">         <b>МТБанк</b><br>         <b>г. Минск, ул. Уборевича, 176</b><br>             Курс покупки: 2.89<br>             Курс продажи: 2.91<br>         </div>`)[0];
+                popup_1e516665499fadfbd4f8284ab49415f8.setContent(html_f160cc8ee1aac936c127733aeafac758);
+            
+        
+
+        circle_marker_ea37bed55ad758ca121badd2082665ac.bindPopup(popup_1e516665499fadfbd4f8284ab49415f8)
+        ;
+
+        
+    
+    
+            var circle_marker_ca61708724c947f49b626566167c123b = L.circleMarker(
+                [53.84894, 27.699067],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_21ccdf22b392deb8f9b779af4cb09e4f = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_60b72a890967ca3fad6edd138988d51a = $(`<div id="html_60b72a890967ca3fad6edd138988d51a" style="width: 100.0%; height: 100.0%;">         <b>МТБанк</b><br>         <b>г. Минск, пр-т Партизанский, 182 (GREEN)</b><br>             Курс покупки: 2.89<br>             Курс продажи: 2.91<br>         </div>`)[0];
+                popup_21ccdf22b392deb8f9b779af4cb09e4f.setContent(html_60b72a890967ca3fad6edd138988d51a);
+            
+        
+
+        circle_marker_ca61708724c947f49b626566167c123b.bindPopup(popup_21ccdf22b392deb8f9b779af4cb09e4f)
+        ;
+
+        
+    
+    
+            var circle_marker_59721b6254de3a2b2a2ad8ac6d2d87bb = L.circleMarker(
+                [53.876573, 27.625863],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_b94130975965c28ea309ef3ac6237063 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_9a7eb7bd99ebbb60fe32153b81660242 = $(`<div id="html_9a7eb7bd99ebbb60fe32153b81660242" style="width: 100.0%; height: 100.0%;">         <b>МТБанк</b><br>         <b>г. Минск, пр-т Партизанский 79 (ТЦ Prizma)</b><br>             Курс покупки: 2.89<br>             Курс продажи: 2.91<br>         </div>`)[0];
+                popup_b94130975965c28ea309ef3ac6237063.setContent(html_9a7eb7bd99ebbb60fe32153b81660242);
+            
+        
+
+        circle_marker_59721b6254de3a2b2a2ad8ac6d2d87bb.bindPopup(popup_b94130975965c28ea309ef3ac6237063)
+        ;
+
+        
+    
+    
+            var circle_marker_28219d9c785ef741a1135f862b5ecee5 = L.circleMarker(
+                [53.867023, 27.548563],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_827fe93eab6431d8704115de1cfea363 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_9468763c2f80b35d68365febb8740b1e = $(`<div id="html_9468763c2f80b35d68365febb8740b1e" style="width: 100.0%; height: 100.0%;">         <b>МТБанк</b><br>         <b>г. Минск ул. Братская 18</b><br>             Курс покупки: 2.89<br>             Курс продажи: 2.91<br>         </div>`)[0];
+                popup_827fe93eab6431d8704115de1cfea363.setContent(html_9468763c2f80b35d68365febb8740b1e);
+            
+        
+
+        circle_marker_28219d9c785ef741a1135f862b5ecee5.bindPopup(popup_827fe93eab6431d8704115de1cfea363)
+        ;
+
+        
+    
+    
+            var circle_marker_c4044d7852975833fb952b5cf34e121d = L.circleMarker(
+                [53.9165649943, 27.5572592454],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_639fcd8718207ce0572764c87a4cd058 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_6c160a0e819404b2a75abf2c0ecfae40 = $(`<div id="html_6c160a0e819404b2a75abf2c0ecfae40" style="width: 100.0%; height: 100.0%;">         <b>Технобанк</b><br>         <b>ул. Кропоткина 44</b><br>             Курс покупки: 2.885<br>             Курс продажи: 2.91<br>         </div>`)[0];
+                popup_639fcd8718207ce0572764c87a4cd058.setContent(html_6c160a0e819404b2a75abf2c0ecfae40);
+            
+        
+
+        circle_marker_c4044d7852975833fb952b5cf34e121d.bindPopup(popup_639fcd8718207ce0572764c87a4cd058)
+        ;
+
+        
+    
+    
+            var circle_marker_134c9f59d20d7841be6ef1f493925261 = L.circleMarker(
+                [53.8982465234, 27.549922746],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_e48d300fd1cf3a283463d0b3dd200af8 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_52f7a01e28e40b8c2b2ce1b1d7520e48 = $(`<div id="html_52f7a01e28e40b8c2b2ce1b1d7520e48" style="width: 100.0%; height: 100.0%;">         <b>Технобанк</b><br>         <b>г. Минск, ул. Володарского, 4</b><br>             Курс покупки: 2.885<br>             Курс продажи: 2.91<br>         </div>`)[0];
+                popup_e48d300fd1cf3a283463d0b3dd200af8.setContent(html_52f7a01e28e40b8c2b2ce1b1d7520e48);
+            
+        
+
+        circle_marker_134c9f59d20d7841be6ef1f493925261.bindPopup(popup_e48d300fd1cf3a283463d0b3dd200af8)
+        ;
+
+        
+    
+    
+            var circle_marker_002ae59a28daa2e696075422137543f8 = L.circleMarker(
+                [53.9430013296, 27.687411411],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_9b62d6074b7a1aebea46aaf2987b9815 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_9e371dcaef924c17510c2d10901278a8 = $(`<div id="html_9e371dcaef924c17510c2d10901278a8" style="width: 100.0%; height: 100.0%;">         <b>Технобанк</b><br>         <b>г. Минск, ул. Руссиянова, 8</b><br>             Курс покупки: 2.885<br>             Курс продажи: 2.91<br>         </div>`)[0];
+                popup_9b62d6074b7a1aebea46aaf2987b9815.setContent(html_9e371dcaef924c17510c2d10901278a8);
+            
+        
+
+        circle_marker_002ae59a28daa2e696075422137543f8.bindPopup(popup_9b62d6074b7a1aebea46aaf2987b9815)
+        ;
+
+        
+    
+    
+            var circle_marker_b16e0df2ac05024a43de460383f837c3 = L.circleMarker(
+                [53.9318911887, 27.637019584],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_e20eb76f4c6042b408b9b5c165af86bf = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_70d24d89e7d603cf6c462b5b58db8efb = $(`<div id="html_70d24d89e7d603cf6c462b5b58db8efb" style="width: 100.0%; height: 100.0%;">         <b>Технобанк</b><br>         <b>г. Минск, пр.Независимости, 117а, (вход со стороны ул.Филимонова)</b><br>             Курс покупки: 2.885<br>             Курс продажи: 2.91<br>         </div>`)[0];
+                popup_e20eb76f4c6042b408b9b5c165af86bf.setContent(html_70d24d89e7d603cf6c462b5b58db8efb);
+            
+        
+
+        circle_marker_b16e0df2ac05024a43de460383f837c3.bindPopup(popup_e20eb76f4c6042b408b9b5c165af86bf)
+        ;
+
+        
+    
+    
+            var circle_marker_8d8649187c90e2b2bfeed601690b7a9f = L.circleMarker(
+                [53.884753825866, 27.565779364918],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_b8272991c75c6cf4df359467e3717b63 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_4fb2f47d322af2829f520ff9928a8c4e = $(`<div id="html_4fb2f47d322af2829f520ff9928a8c4e" style="width: 100.0%; height: 100.0%;">         <b>Технобанк</b><br>         <b>г. Минск, ул. Маяковского,6</b><br>             Курс покупки: 2.885<br>             Курс продажи: 2.91<br>         </div>`)[0];
+                popup_b8272991c75c6cf4df359467e3717b63.setContent(html_4fb2f47d322af2829f520ff9928a8c4e);
+            
+        
+
+        circle_marker_8d8649187c90e2b2bfeed601690b7a9f.bindPopup(popup_b8272991c75c6cf4df359467e3717b63)
+        ;
+
+        
+    
+    
+            var circle_marker_ce1609ccc67ef00f135b1a796c93048f = L.circleMarker(
+                [53.9082470096, 27.5441675595],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_4ffcae6b9ac954f2c7686861dff494d8 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_fc7abb843208d5bcf90c1fcd0fa00694 = $(`<div id="html_fc7abb843208d5bcf90c1fcd0fa00694" style="width: 100.0%; height: 100.0%;">         <b>Технобанк</b><br>         <b>г. Минск, ул. Мельникайте, 8</b><br>             Курс покупки: 2.885<br>             Курс продажи: 2.91<br>         </div>`)[0];
+                popup_4ffcae6b9ac954f2c7686861dff494d8.setContent(html_fc7abb843208d5bcf90c1fcd0fa00694);
+            
+        
+
+        circle_marker_ce1609ccc67ef00f135b1a796c93048f.bindPopup(popup_4ffcae6b9ac954f2c7686861dff494d8)
+        ;
+
+        
+    
+    
+            var circle_marker_d9fe55e7c66f4a2480deabf9489e22aa = L.circleMarker(
+                [53.9267705851, 27.5178023314],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.88, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028);
+        
+    
+        var popup_4eb7c76608e0c534a28975535d78b12b = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_79dc31e587536fcc8ad645b804bff8b8 = $(`<div id="html_79dc31e587536fcc8ad645b804bff8b8" style="width: 100.0%; height: 100.0%;">         <b>Технобанк</b><br>         <b>г. Минск, пр. Победителей, 65-1, ТРЦ «Замок»</b><br>             Курс покупки: 2.885<br>             Курс продажи: 2.91<br>         </div>`)[0];
+                popup_4eb7c76608e0c534a28975535d78b12b.setContent(html_79dc31e587536fcc8ad645b804bff8b8);
+            
+        
+
+        circle_marker_d9fe55e7c66f4a2480deabf9489e22aa.bindPopup(popup_4eb7c76608e0c534a28975535d78b12b)
+        ;
+
+        
+    
+    
+            marker_cluster_f7ac69c612a15dcfbfa8f0e9b0efe028.addTo(map_27cd1b66389f86f392b39775704a8d47);
+        
+    
+            var marker_1a5ad6af6a762bf64d594ee1276bce2b = L.marker(
+                [53.927832074704, 27.433165060188],
+                {
+}
+            ).addTo(map_27cd1b66389f86f392b39775704a8d47);
+        
+    
+            var icon_4431d032cb73e8feee49428d36959ce4 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "star",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_958f3cb6198fcac09015784cdef0e961 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_81f2a121cade5c8659ba93aa5709e553 = $(`<div id="html_81f2a121cade5c8659ba93aa5709e553" style="width: 100.0%; height: 100.0%;">🔥 <b>ЛУЧШИЙ КУРС</b><br><b>БНБ-Банк</b><br>2.8<br>Минск, ул. Налибокская, 36 (ТЦ «Квадро»)</div>`)[0];
+                popup_958f3cb6198fcac09015784cdef0e961.setContent(html_81f2a121cade5c8659ba93aa5709e553);
+            
+        
+
+        marker_1a5ad6af6a762bf64d594ee1276bce2b.bindPopup(popup_958f3cb6198fcac09015784cdef0e961)
+        ;
+
+        
+    
+    
+                marker_1a5ad6af6a762bf64d594ee1276bce2b.setIcon(icon_4431d032cb73e8feee49428d36959ce4);
+            
+</script>
+</html>
